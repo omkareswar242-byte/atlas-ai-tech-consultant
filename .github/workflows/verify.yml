@@ -1,0 +1,38 @@
+name: Verify consultant workflows
+on:
+  push:
+    branches: [capstone/consultant-review]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      AI_BACKEND: test
+      ATLAS_DB: /tmp/atlas-review-demo.sqlite3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the application and test tools
+        run: python -m pip install -r requirements.txt pytest streamlit playwright pillow imageio-ffmpeg
+      - name: Run regression suite
+        run: python -m pytest -q
+      - name: Measure three retrieval configurations
+        run: |
+          for method in tfidf lsa hybrid; do python -m evals.run_evals --retrieval "$method"; done
+      - name: Record browser walkthrough
+        run: |
+          python -m playwright install --with-deps chromium
+          python -m scripts.record_demo
+      - name: Publish review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-review-evidence
+          path: |
+            evals/results/
+            demo/ATLAS-walkthrough.mp4
