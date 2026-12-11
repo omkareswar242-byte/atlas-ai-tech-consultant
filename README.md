@@ -1,97 +1,32 @@
-# ATLAS — AI Tech Consultant
+# ATLAS · AI Tech Consultant
 
-A Python backend with a React/JavaScript (JSX) product interface for the Business Labs capstone.
-**From customer conversations to intelligent action.** Three connected workflows:
+ATLAS helps a directory software team answer product questions, review customer replies and turn client meetings into an approved proposal. Each answer links to its evidence. Both downstream workflows call the same Knowledge API.
 
-1. **Knowledge Brain** — searchable product knowledge, citations, and human escalation.
-2. **Inbox Agent** — email classification, grounded drafts, and human review.
-3. **Meeting to Scope** — requirements, feasibility checks, estimates, proposals, and follow-up changes.
+## Run the review desk
 
-## Important limitation
-
-The project includes a real Claude adapter, but live calls require Anthropic API credits. When credits are unavailable, local tests use a deterministic test double. Results from the test double must not be described as Claude evaluation results.
-
-## Setup
+Use Python 3.12 with this branch checked out. From the repository root:
 
 ```bash
-python -m venv .venv
-# Windows PowerShell
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[test]"
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-For local, no-credit development, use this in `.env`:
+Open **http://127.0.0.1:8000**. The first start creates a local SQLite database and loads nine cited Brilliant Directories article summaries. The review desk requires no Node build. Open **/docs** for the API contract. The earlier React workspace remains in `frontend/`.
 
-```env
-AI_BACKEND=test
-ANTHROPIC_API_KEY=
-```
+1. **Knowledge** — ask how to change the website logo, then try the unsupported question. Open the cited article or resolve the escalation.
+2. **Inbox review** — select one of 50 sample emails. Generate a draft, edit it and approve it to the simulated local outbox.
+3. **Scope builder** — analyze Cedar Guild's discovery meeting and approve v1. Select its follow-up to see the changed filters, removed mobile work, new analytics request and revised delivery target. Open the approved proposal to export its text.
 
-When the company supplies a funded key, use:
+## Optional live mode
 
-```env
-AI_BACKEND=claude
-ANTHROPIC_API_KEY=sk-ant-...
-CLAUDE_MODEL=claude-haiku-4-5
-```
+Copy `.env.example` to `.env`. Set `AI_BACKEND=claude`, `CLAUDE_MODEL` and `ANTHROPIC_API_KEY`, then restart. Keys stay on the server. For a live ingestion trial run `python -m app.ingestion --limit 10`. Run `python -m app.ingestion --daily` for a full sync followed by daily checks while the process is running. For independent services set `KNOWLEDGE_API_URL` to the Knowledge Brain origin.
 
-## Run
+## Verify
 
 ```bash
-python -m uvicorn app.main:app --reload
+python -m pip install pytest streamlit
+python -m pytest -q
+python -m evals.run_evals --retrieval hybrid
 ```
 
-Open http://127.0.0.1:8000/docs.
-
-## ATLAS frontend (primary interface)
-
-Start the API with the command above. In a second terminal (Node.js 22+ required):
-
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-
-Open **http://localhost:5173**. After installation, `python -m scripts.run_atlas`
-starts both servers when Node is on PATH. For portable Node, pass `--node-dir`.
-All seven screens, configuration, deployment details, and integration gaps are
-documented in [`frontend/README.md`](frontend/README.md).
-
-Build/check the frontend: `npm test` and `npm run build` from `frontend/`.
-
-## Earlier Streamlit dashboard (optional fallback)
-
-Keep the API running in the first terminal. Open a second terminal in this project and run:
-
-```powershell
-.\.venv\Scripts\python.exe -m streamlit run ui/app.py
-```
-
-Open http://localhost:8501. The dashboard includes Knowledge Brain, Inbox Review,
-and Scope Builder screens. It calls the API at http://127.0.0.1:8000; the sidebar
-allows a different backend URL. Start the API first to avoid connection errors.
-
-Review and approval record decisions only: no email or proposal is sent.
-Demo article links are fixtures, scope estimates are placeholders, and backend
-data is in memory and disappears on restart. Test mode is not live Claude.
-
-## Test
-
-```bash
-pytest
-```
-
-The test command uses the local test double and does not make paid API calls.
-
-## Run the end-to-end demo
-
-```bash
-python -m scripts.run_demo
-```
-
-The demo shows a Knowledge Brain answer and escalation, an Inbox draft and approval, and a Meeting-to-Scope follow-up comparison and approval.
-
-## Architecture rule
-
-Inbox and Scope call the Knowledge Brain through its HTTP endpoint. They do not import the Knowledge Brain search implementation. This keeps Task 1 reusable.
+See [evaluation evidence](EVALS.md), [architecture](DESIGN.md), [AI development log](AI_LOG.md) and the [demo guide](DEMO_SCRIPT.md). The review desk is a local, single-operator application. The offline run reports local retrieval measurements. Commercial estimates cover the explicitly listed work and require a reviewer.

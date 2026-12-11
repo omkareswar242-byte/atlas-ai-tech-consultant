@@ -1,61 +1,29 @@
-# 10-Minute Demo Script
+# Interview walkthrough
 
-## 0:00–0:45 — Explain the problem
+## Your on-camera introduction · about 30 seconds
 
-“Small software businesses lose time searching their help center, replying to repeated emails, and turning vague meetings into estimates. This project connects three workflows through one shared Knowledge Brain.”
+“Hi, I'm Kora Omkareswar. I built this version of ATLAS around one problem. A support team and a project team often answer the same product questions, but a wrong answer can become a promise to a customer. In ATLAS, both teams call one knowledge service. I'll show you a sourced answer, an email that a person reviews, and a follow-up meeting that changes an approved proposal.”
 
-## 0:45–2:30 — Task 1: Knowledge Brain
+## Screen recording
 
-Run:
-
-```bash
-python -m scripts.run_demo
-```
-
-Explain:
-
-- The system searches product articles.
-- The answer includes source evidence.
-- An unsupported question is escalated instead of invented.
-
-## 2:30–4:30 — Task 2: Inbox Agent
-
-Explain:
-
-- The email is classified.
-- The Knowledge Brain supplies evidence.
-- A reply draft is created.
-- A human approves or edits it.
-- High-risk requests remain human-controlled.
-
-## 4:30–7:30 — Task 3: Meeting-to-Scope
-
-Explain:
-
-- A transcript becomes structured requirements.
-- Existing product capability is checked.
-- The system creates estimates and a proposal.
-- The proposal starts as a draft.
-
-## 7:30–8:45 — Follow-up change
-
-Explain:
-
-- The follow-up is compared with the approved baseline.
-- Removed, modified, and out-of-scope work is highlighted.
-- The revised scope still needs human approval.
-
-## 8:45–9:30 — Evidence
-
-Run:
+The browser walkthrough is captioned. It uses an isolated database, real HTTP requests and the offline backend. It shows a successful knowledge query, an unsupported billing question, an edited reply and the Cedar Guild baseline and revision. To regenerate from the repository root:
 
 ```bash
-python -m pytest
-python evals/run_evals.py
+python -m pip install -r requirements.txt playwright imageio-ffmpeg
+python -m playwright install chromium
+python -m scripts.record_demo
 ```
 
-Say the actual results shown by the commands. Current local results are 8 automated tests passed and 20/20 cases for each task using the deterministic test backend.
+The output is `demo/ATLAS-walkthrough.mp4`. Prepend your own 30-second introduction for the final employer video. If recording the demonstration yourself, spend a minute on each workspace, open the proposal preview and finish with one measured failure in EVALS.md. The complete submission video should stay under ten minutes.
 
-## 9:30–10:00 — Limitation
+## Live-review questions
 
-“The project contains a Claude adapter, but live Claude requests were not run because the development Anthropic account had no credits. Local tests use a deterministic test backend. With a funded company key, `AI_BACKEND=claude` enables live Claude calls.”
+**How do you know where an answer came from?** Open the cited article section. For the screenshot example, ask “Which button beside the default member search URL opens the results page?” and inspect its image link.
+
+**What happens after a restart?** Restart the local API. Open the same project ID and inspect its version history. The decision and reviewer remain in SQLite.
+
+**What happens when the client changes their mind?** Approve discovery, then load the supplied follow-up. Inspect the extra analytics work and the removed mobile deliverable. Compare the deadline and effort before approving v2.
+
+**What do the hours mean?** Open the task table. For unverified development the range funds discovery and dependency checks. It becomes a delivery estimate only after review.
+
+**What does the evaluation establish?** Explain the exact scoring rules and failure cases in EVALS.md. Distinguish local retrieval benchmarks, automated policy checks and live Claude measurements.

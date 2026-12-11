@@ -34,7 +34,7 @@ def slug(text):
 def extract(text,meeting,baseline):
     lines=[]
     for n,raw in enumerate(text.splitlines(),1):
-        for sentence in re.split(r"(?<=[.!?])\s+|;\s*|,?\s+(?:but|and)\s+(?=(?:add|remove|drop|keep|we |change|defer))",raw.strip(),flags=re.I):
+        for sentence in re.split(r"(?<=[.!?])\s+|;\s*|,\s*(?=(?:keep|add|remove|drop|change|defer)\b)|,?\s+(?:but|and)\s+(?=(?:add|remove|drop|keep|we |change|defer))",raw.strip(),flags=re.I):
             if sentence.strip():
                 lines.append((n,sentence.strip()))
     found={}; deleted=set(); questions=[]; deadline=None
