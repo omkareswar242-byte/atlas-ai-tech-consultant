@@ -1,0 +1,81 @@
+{
+  "id": "188919652239",
+  "status": "complete",
+  "added": 10,
+  "updated": 0,
+  "unchanged": 0,
+  "removed": 0,
+  "failed": 0,
+  "pages": [
+    {
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558357-can-i-send-a-mass-email-campaign-using-brilliant-directories-",
+      "state": "indexed",
+      "attempts": 1,
+      "detail": "",
+      "updated": "2026-12-11T08:36:57+00:00"
+    },
+    {
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558363-emails-email-accounts",
+      "state": "indexed",
+      "attempts": 1,
+      "detail": "",
+      "updated": "2026-12-11T08:36:58+00:00"
+    },
+    {
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558373-email-forwarders",
+      "state": "indexed",
+      "attempts": 1,
+      "detail": "",
+      "updated": "2026-12-11T08:36:59+00:00"
+    },
+    {
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558389-settings-general-settings-social-media-tab",
+      "state": "indexed",
+      "attempts": 1,
+      "detail": "",
+      "updated": "2026-12-11T08:37:00+00:00"
+    },
+    {
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558401-how-to-import-categories-via-csv-file",
+      "state": "indexed",
+      "attempts": 1,
+      "detail": "",
+      "updated": "2026-12-11T08:37:02+00:00"
+    },
+    {
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558475-how-to-import-members-via-csv-file",
+      "state": "indexed",
+      "attempts": 1,
+      "detail": "",
+      "updated": "2026-12-11T08:37:03+00:00"
+    },
+    {
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000559709-how-to-override-and-edit-default-css-stylesheets",
+      "state": "indexed",
+      "attempts": 1,
+      "detail": "",
+      "updated": "2026-12-11T08:37:04+00:00"
+    },
+    {
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000559800-how-to-access-webmail-through-the-admin-area",
+      "state": "indexed",
+      "attempts": 1,
+      "detail": "",
+      "updated": "2026-12-11T08:37:05+00:00"
+    },
+    {
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000567728-how-do-i-cancel-payment-subscriptions-orders",
+      "state": "indexed",
+      "attempts": 1,
+      "detail": "",
+      "updated": "2026-12-11T08:37:06+00:00"
+    },
+    {
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000568062-mandatory-fields-for-member-imports",
+      "state": "indexed",
+      "attempts": 1,
+      "detail": "",
+      "updated": "2026-12-11T08:37:08+00:00"
+    }
+  ]
+}
