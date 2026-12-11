@@ -1,0 +1,146 @@
+[
+  {
+    "id": "12000043370",
+    "title": "Brand images",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000043370",
+    "sections": [
+      {
+        "heading": "Website logo",
+        "body": "To replace the website logo in the header, open Settings → General Settings → Brand Images. Under Logos, upload the Website Logo image. The recommended size is 450 × 70 pixels."
+      },
+      {
+        "heading": "Browser icon",
+        "body": "The Brand Images tab includes browser and sharing images, including the favicon. Open the Browser and Sharing section to find it."
+      }
+    ]
+  },
+  {
+    "id": "12000045051",
+    "title": "Logo Designer",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000045051",
+    "sections": [
+      {
+        "heading": "Logo slogan",
+        "body": "An uploaded website logo takes precedence over the Logo Designer title and slogan. Include the slogan in the uploaded image if it still needs to appear."
+      }
+    ]
+  },
+  {
+    "id": "12000074107",
+    "title": "Member search settings",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000074107",
+    "sections": [
+      {
+        "heading": "Results address",
+        "body": "Under General Settings → Search, change Default Member Search URL. The initial path is search_results. Reserved paths such as join cannot be used."
+      },
+      {
+        "heading": "Save search changes",
+        "body": "After editing Search settings, use the Save control at the top of the page to keep the changes."
+      },
+      {
+        "heading": "Results screenshot",
+        "body": "The screenshot labels the button beside the default member search URL as View Page. It opens the results page in a new tab.",
+        "image_url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12188037616/original/lTktURDHt7CZv8ZgbvO2sTDNexgIaKkdWw.png"
+      }
+    ]
+  },
+  {
+    "id": "12000103849",
+    "title": "Admin member filters",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000103849",
+    "sections": [
+      {
+        "heading": "Multiple member IDs",
+        "body": "In Search Members, type # followed by a comma-separated list of member IDs to look up several records together."
+      },
+      {
+        "heading": "Service areas",
+        "body": "The Multi-Location add-on exposes an Include Service Areas option in the admin location filter."
+      },
+      {
+        "heading": "Member filters",
+        "body": "Admins can narrow the member list by membership plan, join date, verification status or location. Dropdown filters accept multiple selections."
+      },
+      {
+        "heading": "Duplicate records",
+        "body": "Find Duplicates locates member records with matching values. Selecting several fields requires matches across those selected fields."
+      }
+    ]
+  },
+  {
+    "id": "12000048891",
+    "title": "Membership signups",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000048891",
+    "sections": [
+      {
+        "heading": "Welcome email",
+        "body": "Choose a welcome email template for each plan under Sign Ups & Upgrades. Free, paid and manually reviewed signups have different suggested templates."
+      },
+      {
+        "heading": "Checkout sidebar",
+        "body": "A signup page sidebar can sit on either side of checkout. A custom sidebar without navigation links helps keep new members on that form."
+      },
+      {
+        "heading": "Category preselection",
+        "body": "Pre-Select Top Category sets an initial category at signup. Members can change it on the contact details form."
+      }
+    ]
+  },
+  {
+    "id": "12000110340",
+    "title": "Advanced member settings",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000110340",
+    "sections": [
+      {
+        "heading": "Missing profile photo",
+        "body": "Enable Member Logo as Backup in Advanced Settings → Members to use a company logo when a profile photo is missing, or the reverse."
+      },
+      {
+        "heading": "Invoice history",
+        "body": "Enable Member Account Billing History controls access to invoices and the available actions."
+      },
+      {
+        "heading": "Social cover photo",
+        "body": "The profile cover photo can be prioritized for social sharing in the Members tab of Advanced Settings."
+      }
+    ]
+  },
+  {
+    "id": "12000078953",
+    "title": "Homepage search box",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000078953",
+    "sections": [
+      {
+        "heading": "Homepage search module",
+        "body": "Choose the homepage search module in Settings → Design Settings → Homepage → Search Box / Call To Action. This setting controls what visitors can search from the hero area."
+      }
+    ]
+  },
+  {
+    "id": "12000048836",
+    "title": "Membership plan overview",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000048836",
+    "sections": [
+      {
+        "heading": "Plan lookup",
+        "body": "Find a membership plan using a keyword, its name or its numeric plan ID."
+      },
+      {
+        "heading": "Plan search rules",
+        "body": "Search Rules summarizes whether a plan is searchable, its results priority, category limit and maximum number of locations."
+      }
+    ]
+  },
+  {
+    "id": "12000047895",
+    "title": "Advanced settings navigation",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000047895",
+    "sections": [
+      {
+        "heading": "Cross-tab search",
+        "body": "The search box in Advanced Settings searches all six tabs. The left-hand section list moves within the currently selected tab."
+      }
+    ]
+  }
+]

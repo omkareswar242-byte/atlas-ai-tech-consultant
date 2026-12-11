@@ -59,6 +59,7 @@ def test_inbox_edit_resets_unchanged_count() -> None:
 def test_scope_follow_up_detects_added_requirement() -> None:
     first = client.post("/api/v1/scope/projects/demo/meetings", json={"project_id": "demo", "meeting_id": "a", "transcript": "We need better search and filters on mobile."})
     assert first.status_code == 200
+    assert client.post('/api/v1/scope/projects/demo/approve',json={'version':1,'reviewer':'Test reviewer'}).status_code == 200
     second = client.post("/api/v1/scope/projects/demo/follow-up", json={"project_id": "demo", "meeting_id": "b", "parent_meeting_id": "a", "transcript": "Remove mobile support, keep filters but add brand filters, and add an analytics dashboard."})
     assert second.status_code == 200
     change_types = {change["change_type"] for change in second.json()["changes"]}

@@ -1,4 +1,8 @@
-Client: We want to improve checkout and connect a payment provider.
-Consultant: What should happen after a successful payment?
-Client: The customer should receive an order notification and our team needs an order record.
-Client: We still need to confirm whether the provider supports our country and webhook events.
+Meeting: Tide Market / Checkout discovery / 2026-12-03
+[00:07] Client: We need a shorter checkout flow for vendors taking their first orders.
+[00:26] Client: We want a payment provider integration. Our finance team still has to choose the provider.
+[00:44] Consultant: Who can supply test credentials and sample events?
+[01:01] Client: An order notification should reach the buyer after a successful payment.
+[01:18] Client: Our operations lead needs an order record to reconcile the daily totals.
+[01:37] Consultant: Which markets and currencies must the provider cover?
+[01:50] Client: We need to confirm the supported markets with finance.

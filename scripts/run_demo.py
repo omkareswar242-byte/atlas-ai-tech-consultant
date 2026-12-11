@@ -1,3 +1,8 @@
+import os
+import tempfile
+from pathlib import Path
+_workspace = tempfile.TemporaryDirectory()
+os.environ.update(ATLAS_DB=str(Path(_workspace.name)/'demo.sqlite3'),AI_BACKEND='test')
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -32,6 +37,7 @@ def main() -> None:
     scope = client.post(f"/api/v1/scope/projects/{project_id}/meetings", json={"project_id": project_id, "meeting_id": "meeting-a", "transcript": "The client wants better search, product filters, and a better mobile experience."})
     show("TASK 3: INITIAL SCOPE", scope.json())
 
+    client.post(f'/api/v1/scope/projects/{project_id}/approve',json={'version':1,'reviewer':'Demo reviewer'}).raise_for_status()
     follow_up = client.post(f"/api/v1/scope/projects/{project_id}/follow-up", json={"project_id": project_id, "meeting_id": "meeting-a-followup", "parent_meeting_id": "meeting-a", "transcript": "Remove mobile support, keep filters but add brand filters, and add an analytics dashboard."})
     show("TASK 3: FOLLOW-UP CHANGES", follow_up.json())
 

@@ -1,4 +1,7 @@
-Client: Our customers cannot find products quickly. We want better search and filters.
-Consultant: Which filters are most important?
-Client: Product type and price range. The search must also work well on mobile.
-Client: We would like the first version ready in six weeks.
+Meeting: Cedar Guild / Discovery / 2026-12-01
+[00:06] Consultant: What gets in the way when a visitor tries to find a maker?
+[00:12] Client: We need better search. A returning buyer should be able to locate the same maker again.
+[00:27] Client: We need filters by product type and price range.
+[00:45] Client: Mobile layout matters because buyers browse from market stalls.
+[01:04] Consultant: Which phone sizes should we use for acceptance?
+[01:14] Client: We would like the first release in six weeks.

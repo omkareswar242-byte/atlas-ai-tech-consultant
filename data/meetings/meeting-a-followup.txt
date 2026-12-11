@@ -1,4 +1,7 @@
-Client: We no longer need the mobile filter in the first release.
-Client: Keep product type filtering, but add brand filtering as well.
-Client: We also want an analytics dashboard for search usage.
-Client: The target delivery date is now four weeks instead of six.
+Meeting: Cedar Guild / Follow-up / 2026-12-08
+[00:05] Client: Keep the search experience we approved.
+[00:17] Client: Change the filters to product type, price range and brand.
+[00:38] Client: Remove mobile layout work from this release.
+[00:55] Client: Please add an analytics dashboard for listing views.
+[01:08] Consultant: Who can validate the event totals for the new dashboard?
+[01:24] Client: Our target is now four weeks instead of six.

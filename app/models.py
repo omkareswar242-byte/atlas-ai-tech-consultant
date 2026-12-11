@@ -9,10 +9,12 @@ class Source(BaseModel):
     url: str
     relevance: float
     excerpt: str
+    heading: str = ''
+    image_url: str | None = None
 
 
 class KnowledgeQuery(BaseModel):
-    question: str = Field(min_length=3)
+    question: str = Field(min_length=3, max_length=6000)
     max_sources: int = Field(default=3, ge=1, le=10)
 
 
@@ -29,6 +31,9 @@ class EscalationResolve(BaseModel):
     approved_answer: str = Field(min_length=3)
 
 
+    reviewer: str = Field(default='local reviewer', min_length=2)
+
+
 class EmailInput(BaseModel):
     from_address: str
     subject: str
@@ -43,18 +48,24 @@ class EmailDraft(BaseModel):
     risk: Literal["low", "medium", "high"]
     sources: list[Source] = []
     requires_human_approval: bool = True
+    grounded: bool = False
+    prompt_version: str = 'inbox-v1'
+    next_action: str = ''
+    urgency: str = 'normal'
+    escalation_id: str | None = None
 
 
 class EmailReview(BaseModel):
     final_reply: str = Field(min_length=3)
     decision: Literal["approved", "edited", "rejected", "escalated"]
     correction_reason: str | None = None
+    reviewer: str = 'local reviewer'
 
 
 class MeetingInput(BaseModel):
     project_id: str
     meeting_id: str
-    transcript: str = Field(min_length=10)
+    transcript: str = Field(min_length=10, max_length=240000)
     parent_meeting_id: str | None = None
 
 
@@ -65,11 +76,16 @@ class Requirement(BaseModel):
     status: Literal["confirmed", "unclear"]
     priority: Literal["must_have", "should_have", "optional"]
     feasibility: str
+    sources: list[Source] = []
+    line: int = 1
+    meeting_id: str = ''
     acceptance_criteria: list[str]
 
 
 class EstimateTask(BaseModel):
     description: str
+    requirement_id: str = ''
+    assumption: str = ''
     low_hours: float
     likely_hours: float
     high_hours: float
@@ -82,6 +98,10 @@ class ScopePackage(BaseModel):
     requirements: list[Requirement]
     estimate_tasks: list[EstimateTask]
     proposal_text: str
+    deadline: str | None = None
+    open_questions: list[str] = []
+    exclusions: list[str] = []
+    baseline_version: int | None = None
     approval_status: Literal["draft", "approved"] = "draft"
 
 
