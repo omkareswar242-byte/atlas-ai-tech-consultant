@@ -1,61 +1,14 @@
-# Submission Checklist
+# Business Labs submission checklist
 
-## Code and setup
-
-- [x] One Python project folder
-- [x] Python used for all three tasks
-- [x] Claude adapter included
-- [x] No-credit test backend included
-- [x] `.env` ignored
-- [x] Safe `.env.example` included
-- [x] One documented project run command
-- [x] Automated tests run successfully
-
-## Task 1 — Knowledge Brain
-
-- [x] Searchable article fixtures
-- [x] Grounded answers
-- [x] Citations
-- [x] Insufficient-evidence response
-- [x] Human escalation ID
-- [ ] Live sitemap crawler
-- [ ] Image understanding with a vision model
-
-## Task 2 — Inbox Agent
-
-- [x] 50 sample emails
-- [x] Email classification
-- [x] Knowledge Brain API call
-- [x] Draft reply
-- [x] Risk level
-- [x] Human approval and edit tracking
-- [x] Consecutive unchanged tracking
-
-## Task 3 — Meeting-to-Scope
-
-- [x] Three meeting transcripts
-- [x] Requirement extraction
-- [x] Feasibility check
-- [x] Estimates
-- [x] Proposal draft
-- [x] Follow-up comparison
-- [x] Human approval
-
-## Evaluation and documentation
-
-- [x] 20 Knowledge cases
-- [x] 20 Inbox cases
-- [x] 20 Scope cases
-- [x] Evaluation runner
-- [x] README.md
-- [x] DESIGN.md
-- [x] EVALS.md
-- [x] AI_LOG.md placeholder
-- [x] DEMO_SCRIPT.md
-
-## Honest limitations to explain
-
-- Live Claude evaluation requires Anthropic credits.
-- Current local measurements use the deterministic test backend.
-- The live sitemap crawler and production image processing are deferred.
-- Data is held in memory for the MVP rather than a production database.
+- [x] Shared Knowledge API and independently reviewable inbox and scope workflows
+- [x] Official source links, screenshot example, persistent expert escalation and resolution
+- [x] Sitemap crawler tested with ten live articles, plus controlled change and removal tests
+- [x] Fifty sample emails and three meeting transcripts
+- [x] Inbox review, simulated delivery, feedback and the 20-approval threshold
+- [x] Transcript evidence, effort ranges, approved baseline comparison and gated proposal export
+- [x] Setup, design, evaluation report and AI development log
+- [x] At least 20 offline cases per task and per retrieval configuration
+- [x] Screen walkthrough with all three workflows and an unsupported question
+- [ ] Record and prepend Kora's required 30-second on-camera introduction
+- [ ] Run two funded Claude model evaluations and validate live vision
+- [ ] Verify the full production corpus and publish the final application through the employer's submission process
